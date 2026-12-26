@@ -1,0 +1,29 @@
+{
+  "name": "rosenflug",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A gliding game over a wooden-toy Detmold",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "vite --open",
+    "build": "vite build",
+    "preview": "vite preview --open",
+    "test": "node --test tests/unit.test.js",
+    "test:play": "node tests/playtest.js",
+    "format": "prettier --write src tests index.html"
+  },
+  "prettier": {
+    "singleQuote": true,
+    "printWidth": 120
+  },
+  "dependencies": {
+    "three": "^0.128.0"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3",
+    "vite": "^8.4.6"
+  }
+}

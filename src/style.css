@@ -1,0 +1,368 @@
+:root {
+  --ink: #2b1a16;
+  --paper: #fff3dc;
+  --red: #b3202c;
+  --gold: #f2b632;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #8fc3cf;
+  color: var(--ink);
+  font:
+    500 17px/1.45 'Alegreya Sans',
+    Candara,
+    sans-serif;
+  -webkit-user-select: none;
+  user-select: none;
+}
+canvas#view {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  outline: none;
+}
+h1,
+h2 {
+  font-family: 'Grenze Gotisch', Georgia, serif;
+  font-weight: 700;
+  line-height: 1;
+  margin: 0;
+}
+button {
+  font: inherit;
+  font-weight: 700;
+  color: inherit;
+  cursor: pointer;
+  border: 0;
+  min-height: 44px;
+}
+button:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+[hidden] {
+  display: none !important;
+}
+kbd {
+  font: inherit;
+  font-weight: 700;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 5px;
+  padding: 1px 8px;
+  box-shadow: 0 2px 0 #c9a878;
+}
+#title {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  gap: 14px;
+  padding: clamp(20px, 5vw, 64px);
+  color: #fff;
+  background: linear-gradient(0deg, rgba(66, 18, 20, 0.88), rgba(66, 18, 20, 0.45) 42%, transparent 72%);
+}
+#title h1 {
+  font-size: clamp(64px, 13vw, 150px);
+  line-height: 0.85;
+}
+#title p {
+  margin: 0;
+  max-width: 56ch;
+  font-size: 19px;
+}
+#title .keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font-size: 16px;
+}
+#go {
+  background: var(--gold);
+  color: var(--ink);
+  font-size: 21px;
+  padding: 10px 30px;
+  border-radius: 10px;
+  box-shadow: 0 4px 0 #a66d10;
+}
+#go:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #a66d10;
+}
+#hud {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  color: #fff;
+  text-shadow: 0 1px 4px rgba(40, 15, 10, 0.75);
+}
+#compass {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  translate: -50%;
+  width: min(460px, 46vw);
+  height: 52px;
+  overflow: hidden;
+  background: rgba(66, 18, 20, 0.62);
+  border-radius: 8px;
+}
+#compass span {
+  position: absolute;
+  top: 4px;
+  left: 0;
+  font-size: 16px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+#roses {
+  position: absolute;
+  top: 12px;
+  left: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 24px;
+  font-weight: 700;
+}
+#roses svg {
+  width: 34px;
+  height: 34px;
+}
+#gauge {
+  position: absolute;
+  right: 18px;
+  bottom: 16px;
+  text-align: right;
+  font-size: 17px;
+  line-height: 1.15;
+}
+#gauge b {
+  font-size: 34px;
+}
+#hint {
+  position: absolute;
+  left: 50%;
+  bottom: 20px;
+  translate: -50%;
+  font-size: 17px;
+  text-align: center;
+  width: min(560px, 60vw);
+}
+#course {
+  position: absolute;
+  top: 70px;
+  left: 50%;
+  translate: -50%;
+  font-size: 22px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+#place {
+  position: absolute;
+  top: 17%;
+  left: 0;
+  right: 0;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.7s;
+  font:
+    700 clamp(38px, 6vw, 64px)/1 'Grenze Gotisch',
+    Georgia,
+    serif;
+}
+#place small {
+  display: block;
+  font:
+    500 18px/1.4 'Alegreya Sans',
+    sans-serif;
+}
+#toast {
+  position: absolute;
+  bottom: 22%;
+  left: 50%;
+  translate: -50%;
+  background: var(--red);
+  padding: 8px 20px;
+  border-radius: 8px;
+  font-size: 19px;
+  font-weight: 700;
+  opacity: 0;
+  transition: opacity 0.3s;
+  text-shadow: none;
+  text-align: center;
+  max-width: 90vw;
+}
+.on {
+  opacity: 1 !important;
+}
+#stam {
+  position: absolute;
+  left: calc(50% + 54px);
+  top: 46%;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.3s;
+  -webkit-mask: radial-gradient(circle, transparent 11px, #000 12px);
+  mask: radial-gradient(circle, transparent 11px, #000 12px);
+}
+#mapbtn {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  pointer-events: auto;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 8px;
+  padding: 6px 16px;
+  text-shadow: none;
+}
+#wxbtn {
+  position: absolute;
+  top: 62px;
+  right: 14px;
+  pointer-events: auto;
+  background: rgba(66, 18, 20, 0.62);
+  color: #fff;
+  border-radius: 8px;
+  padding: 6px 14px;
+  font-size: 16px;
+}
+#map {
+  position: fixed;
+  inset: 0;
+  background: rgba(66, 18, 20, 0.9);
+  display: grid;
+  place-items: center;
+  overflow: auto;
+  padding: 14px;
+}
+#map .sheet {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+#map .chart {
+  position: relative;
+  width: min(76vh, 92vw);
+  aspect-ratio: 1;
+}
+#map canvas {
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  display: block;
+}
+#map .side {
+  width: 290px;
+}
+#map .side h2 {
+  font-size: 44px;
+  margin-bottom: 8px;
+}
+#map .side p {
+  margin: 0 0 12px;
+}
+#warps {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+#warps button,
+#closemap {
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 8px;
+  text-align: left;
+  padding: 8px 14px;
+}
+#closemap {
+  background: var(--gold);
+}
+.pin {
+  position: absolute;
+  translate: -50% -50%;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--red);
+  color: #fff;
+  border: 3px solid var(--gold);
+  font-size: 20px;
+  padding: 0;
+}
+#fade {
+  position: fixed;
+  inset: 0;
+  background: #fff3dc;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s;
+}
+#touch {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+#stick {
+  position: absolute;
+  left: 22px;
+  bottom: 26px;
+  width: 128px;
+  height: 128px;
+  border-radius: 50%;
+  background: rgba(255, 243, 220, 0.28);
+  border: 3px solid rgba(255, 243, 220, 0.7);
+  pointer-events: auto;
+  touch-action: none;
+}
+#nub {
+  position: absolute;
+  left: 37px;
+  top: 37px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--paper);
+}
+#jump {
+  position: absolute;
+  right: 22px;
+  bottom: 88px;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  background: var(--red);
+  color: #fff;
+  border: 3px solid var(--gold);
+  pointer-events: auto;
+  touch-action: none;
+}
+@media (max-width: 640px) {
+  #compass {
+    width: 38vw;
+  }
+  #hint {
+    display: none;
+  }
+  #title p {
+    font-size: 17px;
+  }
+}

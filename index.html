@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Rosenflug</title>
+    <meta
+      name="description"
+      content="Glide over a wooden-toy Detmold in autumn, from the Hermannsdenkmal and the Externsteine."
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap"
+    />
+  </head>
+  <body>
+    <canvas id="view" tabindex="0" aria-label="Rosenflug game view"></canvas>
+    <div id="hud" hidden>
+      <div id="roses">
+        <svg viewBox="-10 -10 20 20" aria-hidden="true">
+          <g fill="#f2b632">
+            <circle cy="-5" r="4.4" />
+            <circle cx="4.8" cy="-1.5" r="4.4" />
+            <circle cx="3" cy="4" r="4.4" />
+            <circle cx="-3" cy="4" r="4.4" />
+            <circle cx="-4.8" cy="-1.5" r="4.4" />
+          </g>
+          <circle r="3" fill="#b3202c" /></svg
+        ><span id="rc">0</span>
+      </div>
+      <div id="compass"></div>
+      <div id="course"></div>
+      <button id="mapbtn">Map</button><button id="wxbtn" title="Change the weather">Golden haze</button>
+      <div id="place"></div>
+      <div id="toast" role="status"></div>
+      <div id="stam"></div>
+      <div id="hint"></div>
+      <div id="gauge"></div>
+    </div>
+    <div id="touch" hidden>
+      <div id="stick"><div id="nub"></div></div>
+      <button id="jump">Jump</button>
+    </div>
+    <div id="title">
+      <h1>Rosenflug</h1>
+      <p>
+        Jette, apprentice falconer, has a canopy shaped like the Lippe rose and all of Detmold to fly over. Leap from
+        Hermann’s sword, ride the warm air, land on the market square.
+      </p>
+      <div class="keys">
+        <span><kbd>W A S D</kbd> move and steer</span><span><kbd>Space</kbd> jump, then open canopy</span
+        ><span><kbd>Shift</kbd> sprint</span><span><kbd>Mouse</kbd> look</span><span><kbd>M</kbd> map and warp</span
+        ><span><kbd>V</kbd> weather</span><span><kbd>N</kbd> sound</span>
+      </div>
+      <button id="go">Start on Hermann’s sword</button>
+    </div>
+    <div id="map" hidden>
+      <div class="sheet">
+        <div class="chart">
+          <canvas id="chart" width="760" height="760"></canvas>
+          <div id="pins"></div>
+        </div>
+        <div class="side">
+          <h2>Where to?</h2>
+          <p>Pick a high place to jump from. Distances around Detmold are shrunk for flying.</p>
+          <div id="warps"></div>
+          <button id="closemap">Back to the game</button>
+        </div>
+      </div>
+    </div>
+    <div id="fade"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
